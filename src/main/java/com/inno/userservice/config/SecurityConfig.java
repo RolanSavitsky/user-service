@@ -50,6 +50,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/users/*/activate", "/users/*/deactivate").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/cards").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/cards/*/activate", "/cards/*/deactivate").hasRole("ADMIN")
+                        .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
 
